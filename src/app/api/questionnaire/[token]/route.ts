@@ -39,15 +39,16 @@ export async function GET(
   }
 
   // Get freelancer branding
+  const project = response.project as unknown as { id: string; name: string; freelancer_id: string }
   const { data: freelancer } = await supabase
     .from('freelancer_profiles')
     .select('business_name, brand_color, logo_url')
-    .eq('id', response.project.freelancer_id)
+    .eq('id', project.freelancer_id)
     .single()
 
   return NextResponse.json({
     template: response.template,
-    project: response.project,
+    project,
     freelancer: freelancer || { brand_color: '#6366f1' },
     response_id: response.id,
   })

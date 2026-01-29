@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { createClient } from '@/actions/clients'
+import { addClient } from '@/actions/clients'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -18,7 +18,7 @@ export default function NewClientPage() {
 
   async function handleSubmit(formData: FormData) {
     setLoading(true)
-    const result = await createClient(formData)
+    const result = await addClient(formData)
 
     if (result.error) {
       toast.error(result.error)

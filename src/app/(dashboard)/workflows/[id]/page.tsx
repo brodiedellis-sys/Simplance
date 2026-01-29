@@ -146,7 +146,7 @@ export default function EditWorkflowPage({ params }: PageProps) {
         } else if (step.isModified || step.order_index !== i) {
           await updateWorkflowStep(step.id, {
             title: step.title,
-            description: step.description,
+            description: step.description || undefined,
             order_index: i,
             requires_client_action: step.requires_client_action,
           })

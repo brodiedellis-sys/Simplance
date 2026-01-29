@@ -55,8 +55,9 @@ export async function POST(
 
   // Generate AI brief
   try {
-    const questions = response.template?.questions || []
-    const qaData = questions.map((q: { id: string; question_text: string }) => ({
+    const template = response.template as unknown as { questions: { id: string; question_text: string }[] } | null
+    const questions = template?.questions || []
+    const qaData = questions.map((q) => ({
       question: q.question_text,
       answer: answers[q.id] || '',
     }))

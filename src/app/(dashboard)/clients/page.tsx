@@ -52,7 +52,7 @@ export default async function ClientsPage() {
           {clients?.map((client) => {
             const initials = client.full_name
               .split(' ')
-              .map((n) => n[0])
+              .map((n: string) => n[0])
               .join('')
               .toUpperCase()
 
